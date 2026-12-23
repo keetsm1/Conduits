@@ -1,6 +1,6 @@
 # desktop
 
-A Rune desktop starter with a light switch that animates when toggled.
+Conduits is a Rune desktop app for managing workspace connections.
 
 ## Run
 
@@ -23,7 +23,7 @@ Rune watches `src/view.rs` and relaunches the app when it changes. With Dioxus C
 ```sh
 rune check
 cargo test
-cargo run --locked -- --snap target/preview.png --scene on
+cargo run --locked -- --snap target/preview.png
 ```
 
 ## Rune pin

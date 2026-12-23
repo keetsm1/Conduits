@@ -9,9 +9,14 @@ package='workspace-mcp==2.10.2'
 umask 077
 export UV_CACHE_DIR="${UV_CACHE_DIR:-$backend_dir/.cache/uv}"
 
-if [ "${1:-}" = --connect ]; then
+auth_script="$backend_dir/connections/google/workspace_auth.py"
+
+if [ "${1:-}" = --connect ] || [ "${1:-}" = --auto-connect ]; then
     export FASTMCP_LOG_LEVEL="${FASTMCP_LOG_LEVEL:-WARNING}"
-    exec uv run --no-project --with "$package" -- workspace-cli --url http://localhost:8000/mcp list
+    if [ "${1:-}" = --auto-connect ]; then
+        exec uv run --no-project --with "$package" -- python "$auth_script" connect --auto
+    fi
+    exec uv run --no-project --with "$package" -- python "$auth_script" connect
 fi
 
 if [ ! -r "$env_file" ]; then
